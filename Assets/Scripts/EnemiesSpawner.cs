@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -12,8 +11,6 @@ public class EnemiesSpawner : MonoBehaviour
 
     private SpawnPoint[] _spawnPoints;
     private ObjectPool<Enemy> _pool;
-
-    public event Action<Vector3> CreatedMoveDirection;
 
     private void Awake()
     {
@@ -38,8 +35,8 @@ public class EnemiesSpawner : MonoBehaviour
         enemy.GotOffScene += _pool.Release;
 
         enemy.transform.position = GetSpawnCoordinate();
+        enemy.Direction = CreateMoveDirection();
         enemy.gameObject.SetActive(true);
-        CreatedMoveDirection?.Invoke(CreateMoveDirection());
     }
 
     private void ActionOnRelease(Enemy enemy)
